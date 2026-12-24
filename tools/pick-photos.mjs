@@ -88,7 +88,7 @@ for (const place of PLACES) {
   } catch (e) {
     failed++;
     console.log(`   ✗ ${e.message}`);
-    out[place.id] = before;
+    out[place.id] = e.partial || before; // the next run fills the rest
   }
 }
 fs.writeFileSync(photosFile, PhotoRank.fileText(out, PLACES.map(p => p.id)));

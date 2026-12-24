@@ -417,8 +417,8 @@ window.PLACES = [
 
   { id: "innsbruck", name: "Innsbruck", country: "Austria", flag: "🇦🇹", lat: 47.27, lng: 11.39,
     onRoute: true, leg: "snow", stops: ["inn"], article: "Innsbruck",
-    where: 'Innsbruck OR Stubai OR Stubaital OR "Stubaier Gletscher" OR Nordkette OR Bergisel OR Tirol OR Tyrol',
-    hero: "Innsbruck Nordkette OR Innsbruck panorama",
+    where: 'Innsbruck OR Stubai OR Stubaital OR "Stubaier Gletscher" OR Nordkette OR Bergisel',
+    hero: "intitle:Innsbruck Nordkette OR intitle:Innsbruck Altstadt OR intitle:Innsbruck Mariahilf",
     gallery: ['"Goldenes Dachl"', "Nordkette", '"Maria-Theresien-Straße" OR "Maria-Theresien-Strasse"', "Bergisel", "Stubaital", '"Hofkirche" Innsbruck OR "Hofburg" Innsbruck'],
     blurb: "A small city with huge mountains at the end of every street. Two days of snowboarding up on the Stubai Glacier, with a rest day in the old town between them.",
     highlights: [
