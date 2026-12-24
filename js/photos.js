@@ -507,8 +507,6 @@ window.PHOTOS = {
     "do:Riva del Garda": { "q": "\"Riva del Garda\"", "photos": [
       {"file":"File:Riva del Garda, Italy.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/9/97/Riva_del_Garda%2C_Italy.jpg","page":"https://commons.wikimedia.org/wiki/File:Riva_del_Garda,_Italy.jpg","w":3374,"h":2246,"by":"High Contrast","license":"CC BY 3.0 de","caption":"Riva del Garda, Italy.","quality":true}
     ] },
-    "do:Boat between towns": { "q": "\"Lake Garda\" ferry OR \"Lago di Garda\" traghetto OR \"Navigazione Lago di Garda\" OR Gardasee Schiff OR Gardasee Fähre", "photos": [
-    ] },
     "eat:Spritz by the water": { "q": "\"Aperol Spritz\"", "photos": [
       {"file":"File:Aperol Aperitivo Aperitif 02.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/2/24/Aperol_Aperitivo_Aperitif_02.jpg","page":"https://commons.wikimedia.org/wiki/File:Aperol_Aperitivo_Aperitif_02.jpg","w":4032,"h":3024,"by":"Indrajit Das","license":"CC BY-SA 4.0","caption":"Award - Double Gold Medal - San Francisco World Spirits Competition 2012."}
     ] },
@@ -565,12 +563,37 @@ window.PHOTOS = {
       {"file":"File:13-08-hongkong-Ralf-10.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/2/23/13-08-hongkong-Ralf-10.jpg","page":"https://commons.wikimedia.org/wiki/File:13-08-hongkong-Ralf-10.jpg","w":4288,"h":2848,"by":"Ralf Roletschek","license":"CC BY 3.0","caption":"Hong Kong; Street szene in Nathan Road, Kowloon","quality":true}
     ] }
   },
+  "stuttgart": {
+    "skip": [],
+    "hero": { "q": "\"Schlossplatz\" Stuttgart OR \"Neues Schloss\" Stuttgart", "photos": [
+      {"file":"File:Neues Schloss Schlossplatzspringbrunnen Jubiläumssäule Schlossplatz Stuttgart 2015 02.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/4/46/Neues_Schloss_Schlossplatzspringbrunnen_Jubil%C3%A4umss%C3%A4ule_Schlossplatz_Stuttgart_2015_02.jpg","page":"https://commons.wikimedia.org/wiki/File:Neues_Schloss_Schlossplatzspringbrunnen_Jubil%C3%A4umss%C3%A4ule_Schlossplatz_Stuttgart_2015_02.jpg","w":4096,"h":2346,"by":"Julian Herzog ( Website )","license":"CC BY 4.0","caption":"Neues Schloss (new palace), Schlossplatzspringbrunnen, Jubiläumssäule ( Schlossplatz , Stuttgart, Germany).","featured":true,"quality":true}
+    ] }
+  },
+  "innsbruck": {
+    "skip": [],
+    "hero": { "q": "intitle:Innsbruck Nordkette OR intitle:Innsbruck Altstadt OR intitle:Innsbruck Mariahilf", "photos": [
+      {"file":"File:Innsbruck Flusspromenade.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/f/f6/Innsbruck_Flusspromenade.jpg","page":"https://commons.wikimedia.org/wiki/File:Innsbruck_Flusspromenade.jpg","w":3584,"h":2389,"by":"Ikiwaner","license":"CC BY-SA 3.0","caption":"in Innsbruck.","quality":true}
+    ] }
+  },
+  "bordeaux": {
+    "skip": []
+  },
+  "sansebastian": {
+    "skip": []
+  },
+  "nice": {
+    "skip": []
+  },
+  "pisa": {
+    "skip": []
+  },
+  "sorrento": {
+    "skip": []
+  },
   "interlaken": {
     "skip": [],
     "hero": { "q": "\"Lauterbrunnen valley\" OR Lauterbrunnental OR Lauterbrunnen Staubbach", "photos": [
       {"file":"File:1 lauterbrunnen valley wengen 2022.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/2/29/1_lauterbrunnen_valley_wengen_2022.jpg","page":"https://commons.wikimedia.org/wiki/File:1_lauterbrunnen_valley_wengen_2022.jpg","w":14077,"h":9464,"by":"Chensiyuan","license":"CC BY-SA 4.0","caption":"lauterbrunnen valley wengen 2022"}
-    ] },
-    "do:Paragliding": { "q": "paragliding Interlaken OR Gleitschirm Interlaken", "photos": [
     ] },
     "do:Lauterbrunnen Valley": { "q": "Staubbach OR Staubbachfall", "photos": [
       {"file":"File:043 Lauterbrunnen Photo by Giles Laurent.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/4/4c/043_Lauterbrunnen_Photo_by_Giles_Laurent.jpg","page":"https://commons.wikimedia.org/wiki/File:043_Lauterbrunnen_Photo_by_Giles_Laurent.jpg","w":5929,"h":4981,"by":"Giles Laurent","license":"CC BY-SA 4.0","caption":"Lauterbrunnen in spring","quality":true}
@@ -801,8 +824,6 @@ window.PHOTOS = {
     ] },
     "do:Street party": { "q": "Koningsdag OR Koninginnedag", "photos": [
       {"file":"File:Arnhem-De Laar, houten brug bij Baakhovenstraat-kinderboerderij op Koningsdag poging2 foto4 2017-04-27 09.57.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/8/82/Arnhem-De_Laar%2C_houten_brug_bij_Baakhovenstraat-kinderboerderij_op_Koningsdag_poging2_foto4_2017-04-27_09.57.jpg","page":"https://commons.wikimedia.org/wiki/File:Arnhem-De_Laar,_houten_brug_bij_Baakhovenstraat-kinderboerderij_op_Koningsdag_poging2_foto4_2017-04-27_09.57.jpg","w":4352,"h":2862,"by":"Michielverbeek","license":"CC BY-SA 4.0","caption":"Arnhem-De Laar, wooden bridge near Baakhovenstraat/farmer-house in the town at King's Day","quality":true}
-    ] },
-    "do:Canal boat parties": { "q": "Koningsdag boat OR Koningsdag boot OR Koninginnedag boot OR Koninginnedag boat OR Koningsdag gracht OR Koninginnedag gracht", "photos": [
     ] },
     "do:Free market": { "q": "vrijmarkt", "photos": [
       {"file":"File:Vrijmarkt Park Oude Westen (Koningsdag), Rotterdam-Centrum, Rotterdam (2023) 61.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/8/8c/Vrijmarkt_Park_Oude_Westen_%28Koningsdag%29%2C_Rotterdam-Centrum%2C_Rotterdam_%282023%29_61.jpg","page":"https://commons.wikimedia.org/wiki/File:Vrijmarkt_Park_Oude_Westen_(Koningsdag),_Rotterdam-Centrum,_Rotterdam_(2023)_61.jpg","w":4032,"h":2268,"by":"Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons -…","license":"CC BY-SA 4.0","caption":"King's Day (\"Koningsdag\") free market stands during King Willem-Alexander's visit to the city of Rotterdam, that is located in the Rotterda…"}
