@@ -49,7 +49,12 @@ async function fetchJson(url) {
     const res = await fetch(url, { headers: { "User-Agent": UA, "Api-User-Agent": UA } });
     if (res.ok) {
       const data = await res.json();
-      if (data.error) throw new Error(`Commons said: ${data.error.info}`);
+      if (data.error) {
+        // Commons sends "too busy" as a normal reply, so wait and try again.
+        const busy = /busy|ratelimited|maxlag/.test(`${data.error.code} ${data.error.info}`);
+        if (busy && attempt < 6) { await sleep(3000 * 2 ** (attempt - 1)); continue; }
+        throw new Error(`Commons said: ${data.error.info}`);
+      }
       if (data.warnings && flag("--verbose")) console.log("   warning:", JSON.stringify(data.warnings));
       return data;
     }
