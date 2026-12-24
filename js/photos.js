@@ -79,10 +79,6 @@ window.PHOTOS = {
     "do:Two ski areas": { "q": "Livigno ski OR Livigno piste OR \"Carosello 3000\"", "photos": [
       {"file":"File:Ski Area Livigno (ITA) 2014.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/5/5d/Ski_Area_Livigno_%28ITA%29_2014.jpg","page":"https://commons.wikimedia.org/wiki/File:Ski_Area_Livigno_(ITA)_2014.jpg","w":2498,"h":1458,"by":"qwesy qwesy","license":"CC BY 3.0","caption":"Ski Area Livigno, Carosello 3000"}
     ] },
-    "do:Mottolino snow park": { "q": "Mottolino OR \"Livigno Snow Park\" OR \"Livigno snowpark\"", "photos": [
-    ] },
-    "do:Aquagranda spa": { "q": "Aquagranda", "photos": [
-    ] },
     "eat:Pizzoccheri": { "q": "pizzoccheri", "photos": [
       {"file":"File:Pizzochieri bulk.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/6/64/Pizzochieri_bulk.jpg","page":"https://commons.wikimedia.org/wiki/File:Pizzochieri_bulk.jpg","w":8688,"h":5792,"by":"Popo le Chien","license":"CC0","caption":"Pizzoccheri, a buckwheat-based type of pasta from Valtellina, Italy (brand: Viaggiator Goloso, Italy)."}
     ] },
@@ -573,16 +569,31 @@ window.PHOTOS = {
     "skip": [],
     "hero": { "q": "intitle:Innsbruck Nordkette OR intitle:Innsbruck Altstadt OR intitle:Innsbruck Mariahilf", "photos": [
       {"file":"File:Innsbruck Flusspromenade.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/f/f6/Innsbruck_Flusspromenade.jpg","page":"https://commons.wikimedia.org/wiki/File:Innsbruck_Flusspromenade.jpg","w":3584,"h":2389,"by":"Ikiwaner","license":"CC BY-SA 3.0","caption":"in Innsbruck.","quality":true}
+    ] },
+    "do:Stubai Glacier": { "q": "\"Stubaier Gletscher\" OR \"Stubai Glacier\"", "photos": [
+      {"file":"File:Stubaier Gletscher - Eisgrotte -BT- 03.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/2/2d/Stubaier_Gletscher_-_Eisgrotte_-BT-_03.jpg","page":"https://commons.wikimedia.org/wiki/File:Stubaier_Gletscher_-_Eisgrotte_-BT-_03.jpg","w":3191,"h":4250,"by":"Basotxerri","license":"CC BY-SA 4.0","caption":"Ice grotto at the Stubai Glacier. Stubai Valley, Innsbruck-Land, Tyrol, Austria","quality":true}
     ] }
   },
   "bordeaux": {
     "skip": []
   },
   "sansebastian": {
-    "skip": []
+    "skip": [],
+    "hero": { "q": "\"La Concha\" OR Kontxa", "photos": [
+      {"file":"File:San Sebastian Kontxa beach 1190650.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/e/e8/San_Sebastian_Kontxa_beach_1190650.jpg","page":"https://commons.wikimedia.org/wiki/File:San_Sebastian_Kontxa_beach_1190650.jpg","w":4608,"h":3230,"by":"Ermell","license":"CC BY-SA 4.0","caption":"View of Kontxa beach in Donostia-San Sebastian","quality":true}
+    ] },
+    "do:La Concha beach": { "q": "\"La Concha\" OR Kontxa", "photos": [
+      {"file":"File:San Sebastian La Concha-20120902-RM-125922.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/7/7d/San_Sebastian_La_Concha-20120902-RM-125922.jpg","page":"https://commons.wikimedia.org/wiki/File:San_Sebastian_La_Concha-20120902-RM-125922.jpg","w":4601,"h":3451,"by":"Ermell","license":"CC BY-SA 4.0","caption":"The bay of San Sebastian","quality":true}
+    ] }
   },
   "nice": {
-    "skip": []
+    "skip": [],
+    "hero": { "q": "\"Promenade des Anglais\" OR \"Baie des Anges\"", "photos": [
+      {"file":"File:Nizza-Côte d'Azur.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/b/b7/Nizza-C%C3%B4te_d%27Azur.jpg","page":"https://commons.wikimedia.org/wiki/File:Nizza-C%C3%B4te_d%27Azur.jpg","w":8303,"h":4155,"by":"Tobi 87","license":"CC BY-SA 3.0","caption":"Panoramic view of the old city and the Promenade des Anglais in Nice, on the French Riviera (Alpes-Maritime, Provence-Alpes-Côte d’Azur, Fr…","quality":true,"valued":true}
+    ] },
+    "do:The Prince's cars, Monaco": { "q": "\"Collection de Voitures Anciennes\" OR \"Monaco Top Cars Collection\" OR \"Cars Collection\" Monaco", "photos": [
+      {"file":"File:Monaco Top Cars Collection 2016-546.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/5/51/Monaco_Top_Cars_Collection_2016-546.jpg","page":"https://commons.wikimedia.org/wiki/File:Monaco_Top_Cars_Collection_2016-546.jpg","w":5760,"h":3840,"by":"Victor Grigas","license":"CC BY-SA 4.0","caption":"Monaco Top Cars Collection 2016"}
+    ] }
   },
   "pisa": {
     "skip": []
