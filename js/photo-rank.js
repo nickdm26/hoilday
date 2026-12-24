@@ -371,28 +371,35 @@
       keep[s.key].forEach(p => { used.add(p.file); used.add(looksSame(p)); });
     });
     const found = {};
-    for (const s of subjects) {
-      const old = entry[s.key];
-      let photos = keep[s.key];
-      const need = COUNT[s.kind] - photos.length;
-      if (need > 0) {
-        let ranked, more;
-        if (s.kind === "gallery") {
-          const spots = [];
-          for (const q of s.spots) spots.push(await candidates(Object.assign({}, s, { q, spots: null }), fetchJson));
-          // Runners up for the big photo and things to do, checked again as views.
-          const others = subjects.filter(x => (x.kind === "hero" || x.kind === "thing") && found[x.key])
-            .map(x => rank(found[x.key].map(p => Object.assign({}, p)), Object.assign({}, s, { q: x.q })));
-          more = takeTurns(spots, others, need, used, skip);
-          ranked = [].concat(...spots).sort((a, b) => b.score - a.score);
-        } else {
-          ranked = found[s.key] = await candidates(s, fetchJson);
-          more = choose(ranked, need, used, skip);
+    try {
+      for (const s of subjects) {
+        const old = entry[s.key];
+        let photos = keep[s.key];
+        const need = COUNT[s.kind] - photos.length;
+        if (need > 0) {
+          let ranked, more;
+          if (s.kind === "gallery") {
+            const spots = [];
+            for (const q of s.spots) spots.push(await candidates(Object.assign({}, s, { q, spots: null }), fetchJson));
+            // Runners up for the big photo and things to do, checked again as views.
+            const others = subjects.filter(x => (x.kind === "hero" || x.kind === "thing") && found[x.key])
+              .map(x => rank(found[x.key].map(p => Object.assign({}, p)), Object.assign({}, s, { q: x.q })));
+            more = takeTurns(spots, others, need, used, skip);
+            ranked = [].concat(...spots).sort((a, b) => b.score - a.score);
+          } else {
+            ranked = found[s.key] = await candidates(s, fetchJson);
+            more = choose(ranked, need, used, skip);
+          }
+          photos = photos.concat(more.map(slim));
+          log(s, ranked, more);
         }
-        photos = photos.concat(more.map(slim));
-        log(s, ranked, more);
+        out[s.key] = old && old.hand && old.q === s.q ? { q: s.q, hand: true, photos } : { q: s.q, photos };
       }
-      out[s.key] = old && old.hand && old.q === s.q ? { q: s.q, hand: true, photos } : { q: s.q, photos };
+    } catch (e) {
+      // A search failed. Hand back what was found so far, plus any photos from before, so nothing is lost.
+      subjects.forEach(s => { if (!out[s.key] && keep[s.key].length) out[s.key] = Object.assign({}, entry[s.key], { photos: keep[s.key] }); });
+      e.partial = out;
+      throw e;
     }
     // No big photo found: the best gallery photo takes its place.
     const { hero, gallery } = out;

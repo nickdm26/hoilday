@@ -41,7 +41,9 @@ jobs:
           REFRESH: ${{ inputs.refresh }}
         run: node tools/pick-photos.mjs --verbose
 
+      # Even if some searches failed, save the photos that were found.
       - name: Save changes
+        if: ${{ !cancelled() }}
         run: |
           git add js/photos.js
           if git diff --cached --quiet; then echo "Nothing new to save."; exit 0; fi

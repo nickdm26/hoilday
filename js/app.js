@@ -63,11 +63,11 @@
     if (last && last.leg === s.leg) { last.end = s.end; return; }
     blocks.push({ leg: s.leg, start: s.start, end: s.end });
   });
-  const scaleDates = ["2027-03-20", "2027-03-26", "2027-04-01", "2027-04-11", "2027-04-20", "2027-05-01"];
+  const scaleDates = ["2027-03-21", "2027-03-29", "2027-04-10", "2027-04-25", "2027-05-08"];
   $("#gantt").innerHTML =
     `<div class="gantt-row">${blocks.map(b => `
       <div class="gantt-block" title="${LEGS[b.leg].name}: ${fmt(b.start)} to ${fmt(b.end)}"
-        style="left:${pct(b.start)}%;width:${pct(b.end) - pct(b.start)}%;background:${LEGS[b.leg].colour}">${LEGS[b.leg].name}</div>`).join("")}
+        style="left:${pct(b.start)}%;width:${pct(b.end) - pct(b.start)}%;background:${LEGS[b.leg].colour}"><span>${LEGS[b.leg].name}</span></div>`).join("")}
     </div>
     <div class="gantt-scale">${scaleDates.map(t => `<span style="left:${pct(t)}%">${fmt(t)}</span>`).join("")}</div>`;
 
@@ -117,6 +117,7 @@
 
   // ---------- Map (built the first time the tab opens) ----------
   const legendHtml = Object.values(LEGS).map(l => `<span><i style="background:${l.colour}"></i>${l.name}</span>`).join("");
+  $("#glance-legend").innerHTML = legendHtml;
   $("#legend").innerHTML = legendHtml +
     `<span><i class="line dash"></i>Flight</span><span><i class="line"></i>Coach, train or car</span>`;
 
@@ -125,7 +126,7 @@
   function simpleBase() {
     worldShapes = worldShapes || topojson.feature(WORLD, WORLD.objects.countries);
     const css = getComputedStyle(document.documentElement);
-    const visited = new Set(["380", "826", "528", "276", "756", "250", "056", "702", "554", "344"]);
+    const visited = new Set(["380", "826", "276", "040", "756", "250", "724", "702", "554", "344"]);
     return L.geoJSON(worldShapes, {
       pane: "base",
       style: f => ({
@@ -233,7 +234,7 @@
     <div class="flight">
       <div>
         <div class="codes">${f.from} → ${f.to}</div>
-        <div class="cities">${f.fromCity} to ${f.toCity} · ${f.date}</div>
+        <div class="cities">${f.fromCity} to ${f.toCity} · ${f.date} · ${f.booked ? "Booked" : "Not booked yet"}</div>
       </div>
       <div class="bar-wrap"><div class="bar" style="width:calc(${(f.hours / maxHours) * 100}% - 14px);background:${LEGS[f.leg].colour}"></div></div>
       <div class="hours">${f.hours}h</div>
@@ -261,7 +262,7 @@
 
   $("#cal-legend").innerHTML = legendHtml + `<span>✈️ Flight day</span>`;
 
-  const months = [[2027, 2], [2027, 3]]; // March and April 2027 (months start at 0)
+  const months = [[2027, 2], [2027, 3], [2027, 4]]; // March to May 2027 (months start at 0)
   const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   function cell(date, other, big) {
     const d = iso(date);
@@ -383,6 +384,9 @@
   showCal(savedView);
 
   // ---------- Places ----------
+  // Show places on the route in trip order, then the maybe ideas.
+  const order = p => (p.onRoute ? STOPS.findIndex(s => p.stops.includes(s.id)) : STOPS.length);
+  PLACES.sort((a, b) => order(a) - order(b));
   const placeById = Object.fromEntries(PLACES.map(p => [p.id, p]));
   const legTag = p => p.onRoute
     ? `<span class="tag" style="background:${LEGS[p.leg].colour}">${LEGS[p.leg].name}</span>`
@@ -616,7 +620,7 @@
   try { ticks = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { ticks = {}; }
   const total = CHECKLIST.reduce((t, g) => t + g.items.length, 0);
   function updateCount() {
-    const done = Object.values(ticks).filter(Boolean).length;
+    const done = CHECKLIST.flatMap(g => g.items).filter(item => ticks[item]).length;
     $("#check-count").textContent = `${done} of ${total} done.`;
   }
   $("#check-groups").innerHTML = CHECKLIST.map(g => `
