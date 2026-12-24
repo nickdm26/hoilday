@@ -137,12 +137,16 @@ a { color: var(--accent); }
 /* Timeline */
 .gantt { margin-bottom: 24px; }
 .gantt-row { position: relative; height: 34px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); overflow: hidden; }
-.gantt-block { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: .8rem; font-weight: 600; white-space: nowrap; overflow: hidden; }
+.gantt-block { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: .8rem; font-weight: 600; white-space: nowrap; overflow: hidden; container-type: inline-size; }
+/* No room for the name? The colour key under the bar says what it is. */
+@container (max-width: 115px) { .gantt-block span { display: none; } }
 .gantt-scale { position: relative; height: 22px; margin-top: 4px; font-size: .75rem; color: var(--muted); }
 .gantt-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.gantt-scale span:first-child { transform: none; }
+.gantt-scale span:last-child { transform: translateX(-100%); }
 
 /* Calendar */
-.months { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+.months { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 24px; }
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .cal-head { font-size: .75rem; color: var(--muted); text-align: center; padding-bottom: 2px; }
 .cal-day {
